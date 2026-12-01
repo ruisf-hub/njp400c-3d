@@ -4,6 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>NJP-400C 全自动胶囊充填机 · 三维结构可视化</title>
+<meta name="theme-color" content="#0a0d10">
+<meta name="description" content="NJP-400C 全自动硬胶囊充填机三维结构可视化：整机展示、爆炸视图、部件孤立查看">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230e1317'/%3E%3Crect x='24' y='12' width='16' height='40' rx='8' fill='%23c9d2d9'/%3E%3Cpath d='M24 32h16v12a8 8 0 0 1-16 0z' fill='%237fd4ff'/%3E%3C/svg%3E">
 <style>
 :root{
   --bg0:#101418; --bg1:#05070a;
@@ -16,7 +19,7 @@ html,body{height:100%;background:#05070a;overflow:hidden}
 body{font-family:"Microsoft YaHei","PingFang SC","Helvetica Neue",Arial,sans-serif;color:var(--txt);-webkit-font-smoothing:antialiased}
 #app{position:fixed;inset:0;overflow:hidden;
   background:radial-gradient(120% 90% at 50% 36%, #2a3238 0%, #171d22 42%, #0a0d10 78%, #05070a 100%);}
-#scene{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none}
 #floorlight{position:absolute;left:50%;bottom:0;width:120vh;height:60vh;transform:translate(-50%,18%);
   background:radial-gradient(closest-side, rgba(150,190,220,.10), rgba(120,160,200,.03) 55%, transparent 72%);
   pointer-events:none;filter:blur(4px)}
@@ -78,7 +81,22 @@ body{font-family:"Microsoft YaHei","PingFang SC","Helvetica Neue",Arial,sans-ser
 #loading.done{opacity:0;pointer-events:none}
 .spinner{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.12);border-top-color:var(--accent);
   animation:spin 1s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}</style>
+@keyframes spin{to{transform:rotate(360deg)}}
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  #sidebar{width:186px;left:10px;padding:13px 0 9px;border-radius:13px}
+  .sb-head{padding:0 13px 10px;margin-bottom:7px}
+  .sb-title{font-size:13px;letter-spacing:.12em}
+  .sb-sub{font-size:9px}
+  .pitem{font-size:11px;padding:6px 8px;gap:6px}
+  .pitem .n{width:13px;font-size:9px}
+  .sb-foot{padding:9px 11px 0}
+  #backBtn{font-size:11px;padding:7px}
+  .mode-btn{right:12px;top:12px;padding:7px 12px 7px 10px;font-size:11px}
+  .lbl{font-size:10.5px;letter-spacing:.03em}
+  #hint{font-size:9.5px;letter-spacing:.08em;bottom:12px}
+}
+</style>
 </head>
 <body>
 <div id="app">
@@ -33785,7 +33803,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Helvetica Neue",Arial,sans-ser
   var corner = new Vector3();
   function layoutLabels() {
     const W = innerWidth, H = innerHeight;
-    const sbEdge = sidebar.classList.contains("hidden") ? 0 : 272;
+    const sbEdge = sidebar.classList.contains("hidden") ? 0 : Math.round(sidebar.getBoundingClientRect().right);
     const items = [];
     for (const [id, L] of labels) {
       if (state.selected && id !== state.selected) {
