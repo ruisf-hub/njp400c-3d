@@ -96,6 +96,20 @@ body{font-family:"Microsoft YaHei","PingFang SC","Helvetica Neue",Arial,sans-ser
   .lbl{font-size:10.5px;letter-spacing:.03em}
   #hint{font-size:9.5px;letter-spacing:.08em;bottom:12px}
 }
+/* ---------- phone: sidebar becomes a bottom sheet ---------- */
+@media (max-width: 700px) {
+  #sidebar{left:8px;right:8px;bottom:8px;top:auto;width:auto;max-height:34vh;transform:none;
+    border-radius:14px;padding:8px 0 6px}
+  #sidebar.hidden{opacity:0;transform:translateY(18px);pointer-events:none}
+  .sb-head{display:none}
+  #parts{display:grid;grid-template-columns:1fr 1fr;gap:1px 4px;padding:2px 6px;max-height:26vh}
+  .pitem{font-size:10px;padding:5px 6px;border-radius:7px}
+  .pitem .n{width:12px;font-size:8.5px}
+  .sb-foot{padding:6px 8px 0;margin-top:4px}
+  #backBtn{padding:6px;font-size:10.5px}
+  .mode-btn{right:10px;top:10px;padding:6px 11px 6px 9px;font-size:10.5px}
+  #hint{bottom:auto;top:56px;font-size:9px}
+}
 </style>
 </head>
 <body>
@@ -33632,7 +33646,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Helvetica Neue",Arial,sans-ser
     const b = state.targetExploded ? explodedBox : homeBox;
     const center = b.getCenter(new Vector3());
     const dist = fitDistance(b, camera.aspect);
-    const offPx = state.targetExploded ? 118 : 0;
+    const offPx = state.targetExploded && innerWidth > 700 ? 118 : 0;
     if (offPx) {
       const vFov = MathUtils.degToRad(camera.fov);
       const worldPerPx = 2 * dist * Math.tan(vFov / 2) / innerHeight;
@@ -33803,7 +33817,17 @@ body{font-family:"Microsoft YaHei","PingFang SC","Helvetica Neue",Arial,sans-ser
   var corner = new Vector3();
   function layoutLabels() {
     const W = innerWidth, H = innerHeight;
-    const sbEdge = sidebar.classList.contains("hidden") ? 0 : Math.round(sidebar.getBoundingClientRect().right);
+    const narrow = innerWidth < 640;
+    if (narrow) {
+      for (const [, L] of labels) {
+        L.el.classList.remove("show");
+        L.path.setAttribute("opacity", "0");
+        L.dot.setAttribute("opacity", "0");
+      }
+      return;
+    }
+    const bottomSheet = innerWidth <= 700;
+    const sbEdge = bottomSheet || sidebar.classList.contains("hidden") ? 0 : Math.round(sidebar.getBoundingClientRect().right);
     const items = [];
     for (const [id, L] of labels) {
       if (state.selected && id !== state.selected) {
